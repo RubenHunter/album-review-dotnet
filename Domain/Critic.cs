@@ -25,12 +25,14 @@ public class Critic
     public DateOnly DateOfBirth { get; set; }
 
     // Relationships
-    public ICollection<Review> Reviews { get; set; }
+    // Navigation property
+    public ICollection<ReviewAssignment> ReviewAssignments { get; set; }
 
     public Critic()
     {
-        Reviews = new List<Review>();
+        ReviewAssignments = new List<ReviewAssignment>();
     }
+
 
     public override string ToString()
     {

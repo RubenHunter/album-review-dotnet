@@ -105,7 +105,8 @@ public class Manager : IManager
         {
             return _repository.ReadReviewsByAlbum(albumId);
         }
-
+        
+        //TODO: maak het zodat het de nieuwe review class attributes gebruikt
         public Review AddReview(int albumId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform)
         {
             var album = _repository.ReadAlbum(albumId);
@@ -127,11 +128,12 @@ public class Manager : IManager
                 Title = title,
                 Rating = rating,
                 PublishingDate = publishingDate,
-                Platform = platform,
-                Critics = critics
+                Platform = platform
             };
             
             _repository.CreateReview(review);
             return review;
         }
+        
+        //TODO: alle CRUD voor reviewAssignment en publisher maken
 }

@@ -7,7 +7,8 @@ public class InMemoryRepository : IRepository
     private static List<Album> Albums = new List<Album>();
     private static List<Critic> Critics = new List<Critic>();
     private static List<Review> Reviews = new List<Review>();
-
+    private static List<ReviewAssignment> ReviewAssignments = new List<ReviewAssignment>();
+    
     public InMemoryRepository()
     {
         // Initialize lists if not already initialized
@@ -117,7 +118,7 @@ public class InMemoryRepository : IRepository
 
         Albums.AddRange(new List<Album> { album1, album2, album3, album4 });
 
-        // Create Reviews and link to Albums and Critics
+        // Create Reviews
         var review1 = new Review
         {
             Id = 1,
@@ -127,8 +128,6 @@ public class InMemoryRepository : IRepository
             PublishingDate = new DateOnly(2011, 12, 25),
             Platform = "Rolling Stone"
         };
-        review1.Critics.Add(critic1);
-        review1.Critics.Add(critic2);
 
         var review2 = new Review
         {
@@ -139,7 +138,6 @@ public class InMemoryRepository : IRepository
             PublishingDate = new DateOnly(1986, 7, 1),
             Platform = "NME"
         };
-        review2.Critics.Add(critic3);
 
         var review3 = new Review
         {
@@ -150,7 +148,6 @@ public class InMemoryRepository : IRepository
             PublishingDate = new DateOnly(2002, 11, 10),
             Platform = "AllMusic"
         };
-        review3.Critics.Add(critic4);
 
         var review4 = new Review
         {
@@ -161,10 +158,28 @@ public class InMemoryRepository : IRepository
             PublishingDate = new DateOnly(2002, 8, 1),
             Platform = "Blender"
         };
-        review4.Critics.Add(critic1);
-        review4.Critics.Add(critic3);
 
         Reviews.AddRange(new List<Review> { review1, review2, review3, review4 });
+
+        // Create ReviewAssignments
+        var reviewAssignment1 = new ReviewAssignment
+            { Id = 1, Review = review1, Critic = critic1, ReviewDate = DateTime.Now, Comments = "Excellent" };
+        var reviewAssignment2 = new ReviewAssignment
+            { Id = 2, Review = review1, Critic = critic2, ReviewDate = DateTime.Now, Comments = "Very Good" };
+        var reviewAssignment3 = new ReviewAssignment
+            { Id = 3, Review = review2, Critic = critic3, ReviewDate = DateTime.Now, Comments = "Good" };
+        var reviewAssignment4 = new ReviewAssignment
+            { Id = 4, Review = review3, Critic = critic4, ReviewDate = DateTime.Now, Comments = "Great" };
+        var reviewAssignment5 = new ReviewAssignment
+            { Id = 5, Review = review4, Critic = critic1, ReviewDate = DateTime.Now, Comments = "Solid" };
+        var reviewAssignment6 = new ReviewAssignment
+            { Id = 6, Review = review4, Critic = critic3, ReviewDate = DateTime.Now, Comments = "Rocking" };
+
+        ReviewAssignments.AddRange(new List<ReviewAssignment>
+        {
+            reviewAssignment1, reviewAssignment2, reviewAssignment3, reviewAssignment4, reviewAssignment5,
+            reviewAssignment6
+        });
 
         // Link Reviews to Albums
         album1.Reviews.Add(review1);
@@ -172,7 +187,6 @@ public class InMemoryRepository : IRepository
         album3.Reviews.Add(review3);
         album4.Reviews.Add(review4);
     }
-
     // Album Methods
     public Album ReadAlbum(int id)
     {
