@@ -19,3 +19,37 @@ classDiagram
     Album "1" -- "*" Review 
     Review "*" -- "*" Critic 
 ```
+
+## Sprint 3
+
+### Beide zoekcriteria ingevuld
+
+```sql
+SELECT "c"."Id", "c"."Name", "c"."Gender", "c"."Age", "c"."Country", "c"."DateOfBirth"
+FROM "Critics" AS "c"
+WHERE instr("c"."Name", @__name_0) > 0
+  AND "c"."DateOfBirth" = @__dateOfBirth_1
+```
+
+### Enkel zoeken op naam
+
+```sql
+SELECT "c"."Id", "c"."Name", "c"."Gender", "c"."Age", "c"."Country", "c"."DateOfBirth"
+FROM "Critics" AS "c"
+WHERE instr("c"."Name", @__name_0) > 0
+```
+
+### Enkel zoeken op geboortedatum
+
+```sql
+SELECT "c"."Id", "c"."Name", "c"."Gender", "c"."Age", "c"."Country", "c"."DateOfBirth"
+FROM "Critics" AS "c"
+WHERE "c"."DateOfBirth" = @__dateOfBirth_0
+```
+
+### Beide zoekcriteria leeg
+
+```sql
+SELECT "c"."Id", "c"."Name", "c"."Gender", "c"."Age", "c"."Country", "c"."DateOfBirth"
+FROM "Critics" AS "c"
+```
