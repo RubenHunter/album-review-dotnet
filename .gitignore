@@ -272,6 +272,10 @@ ServiceFabricBackup/
 *.ldf
 *.ndf
 
+*.db
+*.db-shm
+*.db-wal
+
 # Business Intelligence projects
 *.rdl.data
 *.bim.layout
@@ -482,3 +486,24 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Ignore build directories
+bin/
+obj/
+
+# Rider project files
+.idea/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Ignore database files
+*.db

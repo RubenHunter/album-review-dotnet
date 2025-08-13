@@ -21,30 +21,36 @@ public class ConsoleUi
             while (running)
             {
                 DisplayMenu();
-                string choice = Console.ReadLine();
-                Console.WriteLine();
-
-                switch (choice)
+                
+                bool validInput = int.TryParse(Console.ReadLine(), out int input);
+                
+                if (!validInput)
                 {
-                    case "0":
+                    Console.WriteLine("Invalid input.");
+                    continue;
+                }
+
+                switch (input)
+                {
+                    case 0:
                         running = false;
                         break;
-                    case "1":
+                    case 1:
                         ShowAllAlbums();
                         break;
-                    case "2":
+                    case 2:
                         ShowAlbumsByArtist();
                         break;
-                    case "3":
+                    case 3:
                         ShowAllCritics();
                         break;
-                    case "4":
+                    case 4:
                         ShowCriticsByCriteria();
                         break;
-                    case "5":
+                    case 5:
                         AddAlbum();
                         break;
-                    case "6":
+                    case 6:
                         AddCritic();
                         break;
                     default:
@@ -85,9 +91,16 @@ public class ConsoleUi
             var albums = _manager.GetAlbumsByArtist(artist);
 
             Console.WriteLine($"\nAlbums by {artist}:");
-            foreach (var album in albums)
+            if (albums.Any())
             {
-                Console.WriteLine(album);
+                foreach (var album in albums)
+                {
+                    Console.WriteLine(album);
+                }
+            }
+            else
+            {
+                Console.WriteLine("No albums found for this artist.");
             }
         }
 
@@ -104,7 +117,7 @@ public class ConsoleUi
         private void ShowCriticsByCriteria()
         {
             Console.Write("Enter (part of) a name or leave blank: ");
-            string nameInput = Console.ReadLine()?.Trim().ToLower();
+            string nameInput = Console.ReadLine()?.Trim();
 
             Console.Write("Enter a full date of birth (yyyy-mm-dd) or leave blank: ");
             string dateInput = Console.ReadLine()?.Trim();
@@ -118,10 +131,17 @@ public class ConsoleUi
             var critics = _manager.GetCriticsByNameAndDateOfBirth(nameInput, date);
 
             Console.WriteLine("\nFiltered Critics:");
-            foreach (var critic in critics)
+            if (critics.Any())
             {
-                Console.WriteLine(critic);
+                 foreach (var critic in critics)
+                 {
+                     Console.WriteLine(critic);
+                 }
+            }else
+            {
+                Console.WriteLine("No critics found matching the criteria.");
             }
+           
         }
 
         private void AddAlbum()
