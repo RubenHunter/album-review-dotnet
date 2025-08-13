@@ -4,20 +4,21 @@ namespace ReviewManagement.DAL;
 
 public class InMemoryRepository : IRepository
 {
-    private static List<Album> Albums = new List<Album>();
-    private static List<Critic> Critics = new List<Critic>();
-    private static List<Review> Reviews = new List<Review>();
-    private static List<ReviewAssignment> ReviewAssignments = new List<ReviewAssignment>();
+    private static List<Album> _Albums = new List<Album>();
+    private static List<Critic> _Critics = new List<Critic>();
+    private static List<Review> _Reviews = new List<Review>();
+    private static List<ReviewAssignment> _ReviewAssignments = new List<ReviewAssignment>();
+    private static List<Publisher> _Publishers = new List<Publisher>();
     
     public InMemoryRepository()
     {
         // Initialize lists if not already initialized
-        if (!Albums.Any() && !Critics.Any() && !Reviews.Any())
+        if (!_Albums.Any() && !_Critics.Any() && !_Reviews.Any())
         {
             Seed();
         }
     }
-
+   
     public static void Seed()
     {
         // Create Critics
@@ -61,7 +62,7 @@ public class InMemoryRepository : IRepository
             DateOfBirth = new DateOnly(1993, 11, 5)
         };
 
-        Critics.AddRange(new List<Critic> { critic1, critic2, critic3, critic4 });
+        _Critics.AddRange(new List<Critic> { critic1, critic2, critic3, critic4 });
 
         // Create Albums
         var album1 = new Album
@@ -116,50 +117,110 @@ public class InMemoryRepository : IRepository
             RatingAOTY = 7
         };
 
-        Albums.AddRange(new List<Album> { album1, album2, album3, album4 });
+        _Albums.AddRange(new List<Album> { album1, album2, album3, album4 });
 
+        // Create Publishers
+        var publisher1 = new Publisher
+        {
+            Id = 1,
+            Name = "Rolling Stone",
+            MarketValue = 50000000m,
+            CEOName = "Gus Wenner",
+            YearFounded = 1967,
+            RegisteredAddress = "1290 Avenue of the Americas, New York, NY 10104, USA",
+            NumberOfEmployees = 200,
+            Country = "USA"
+        };
+
+        var publisher2 = new Publisher
+        {
+            Id = 2,
+            Name = "NME",
+            MarketValue = 30000000m,
+            CEOName = "Paul Cheal",
+            YearFounded = 1952,
+            RegisteredAddress = "1 Golden Square, London W1F 9DJ, UK",
+            NumberOfEmployees = 150,
+            Country = "UK"
+        };
+
+        var publisher3 = new Publisher
+        {
+            Id = 3,
+            Name = "Pitchfork",
+            MarketValue = 20000000m,
+            CEOName = "Chris Kaskie",
+            YearFounded = 1995,
+            RegisteredAddress = "4 Times Square, New York, NY 10036, USA",
+            NumberOfEmployees = 100,
+            Country = "USA"
+        };
+
+        var publisher4 = new Publisher
+        {
+            Id = 4,
+            Name = "Billboard",
+            MarketValue = 60000000m,
+            CEOName = "Mike Van",
+            YearFounded = 1894,
+            RegisteredAddress = "1540 Broadway, New York, NY 10036, USA",
+            NumberOfEmployees = 250,
+            Country = "USA"
+        };
+
+        var publisher5 = new Publisher
+        {
+            Id = 5,
+            Name = "Spin",
+            MarketValue = 15000000m,
+            CEOName = "Jimmy Hutcheson",
+            YearFounded = 1985,
+            RegisteredAddress = "475 Park Avenue South, New York, NY 10016, USA",
+            NumberOfEmployees = 80,
+            Country = "USA"
+        };
+        
+        _Publishers.AddRange(new List<Publisher> { publisher1, publisher2, publisher3, publisher4, publisher5 });
+        
         // Create Reviews
         var review1 = new Review
         {
-            Id = 1,
             Album = album1,
-            Title = "A masterpiece of modern music.",
-            Rating = 9,
-            PublishingDate = new DateOnly(2011, 12, 25),
-            Platform = "Rolling Stone"
+            Publisher = publisher1,
+            Title = "A Timeless Classic",
+            Rating = 10,
+            PublishingDate = new DateOnly(1973, 4, 1),
+            Platform = "Print",
         };
-
         var review2 = new Review
         {
-            Id = 2,
             Album = album2,
-            Title = "An electrifying live performance.",
-            Rating = 8,
-            PublishingDate = new DateOnly(1986, 7, 1),
-            Platform = "NME"
+            Publisher = publisher2,
+            Title = "A Masterpiece",
+            Rating = 9,
+            PublishingDate = new DateOnly(1969, 10, 1),
+            Platform = "Print",
         };
-
         var review3 = new Review
         {
-            Id = 3,
             Album = album3,
-            Title = "Great collection of hits.",
-            Rating = null, // Nullable Rating
-            PublishingDate = new DateOnly(2002, 11, 10),
-            Platform = "AllMusic"
+            Publisher = publisher3,
+            Title = "The Best Selling Album of All Time",
+            Rating = 10,
+            PublishingDate = new DateOnly(1982, 12, 1),
+            Platform = "Print",
         };
-
         var review4 = new Review
         {
-            Id = 4,
             Album = album4,
-            Title = "Solid rock album.",
-            Rating = 7,
-            PublishingDate = new DateOnly(2002, 8, 1),
-            Platform = "Blender"
+            Publisher = publisher4,
+            Title = "Rock and Roll at its Finest",
+            Rating = 9,
+            PublishingDate = new DateOnly(1980, 8, 1),
+            Platform = "Print",
         };
 
-        Reviews.AddRange(new List<Review> { review1, review2, review3, review4 });
+        _Reviews.AddRange(new List<Review> { review1, review2, review3, review4 });
 
         // Create ReviewAssignments
         var reviewAssignment1 = new ReviewAssignment
@@ -175,7 +236,7 @@ public class InMemoryRepository : IRepository
         var reviewAssignment6 = new ReviewAssignment
             { Id = 6, Review = review4, Critic = critic3, ReviewDate = DateTime.Now, Comments = "Rocking" };
 
-        ReviewAssignments.AddRange(new List<ReviewAssignment>
+        _ReviewAssignments.AddRange(new List<ReviewAssignment>
         {
             reviewAssignment1, reviewAssignment2, reviewAssignment3, reviewAssignment4, reviewAssignment5,
             reviewAssignment6
@@ -187,43 +248,64 @@ public class InMemoryRepository : IRepository
         album3.Reviews.Add(review3);
         album4.Reviews.Add(review4);
     }
+    
     // Album Methods
-    public Album ReadAlbum(int id)
-    {
-        return Albums.FirstOrDefault(a => a.Id == id);
-    }
-
-    public IEnumerable<Album> ReadAllAlbums()
-    {
-        return Albums;
-    }
-
-    public IEnumerable<Album> ReadAlbumsByArtist(string artist)
-    {
-        return Albums.Where(a => a.Artist.Equals(artist, StringComparison.OrdinalIgnoreCase));
-    }
-
+    //Create
     public void CreateAlbum(Album album)
     {
-        album.Id = Albums.Count + 1;
-        Albums.Add(album);
+        album.Id = _Albums.Count + 1;
+        _Albums.Add(album);
     }
+    //Read
+    public Album ReadAlbum(int id)
+    {
+        return _Albums.FirstOrDefault(a => a.Id == id);
+    }
+    public IEnumerable<Album> ReadAllAlbums()
+    {
+        return _Albums;
+    }
+    public IEnumerable<Album> ReadAlbumsByArtist(string artist)
+    {
+        return _Albums.Where(a => a.Artist.Equals(artist, StringComparison.OrdinalIgnoreCase));
+    }
+    //Update
+    public void UpdateAlbum(Album album)
+    {
+        var existingAlbum = ReadAlbum(album.Id);
+        if (existingAlbum == null) return;
+        existingAlbum.Title = album.Title;
+        existingAlbum.Artist = album.Artist;
+        existingAlbum.AlbumType = album.AlbumType;
+        existingAlbum.ReleaseDate = album.ReleaseDate;
+        existingAlbum.Duration = album.Duration;
+        existingAlbum.NumberOfTracks = album.NumberOfTracks;
+        existingAlbum.FirstWeekSales = album.FirstWeekSales;
+        existingAlbum.RatingAOTY = album.RatingAOTY;
+    }
+    //Delete
+    //not needed
+    
 
     // Critic Methods
+    //Create
+    public void CreateCritic(Critic critic)
+    {
+        critic.Id = _Critics.Count + 1;
+        _Critics.Add(critic);
+    }
+    //Read
     public Critic ReadCritic(int id)
     {
-        return Critics.FirstOrDefault(c => c.Id == id);
+        return _Critics.FirstOrDefault(c => c.Id == id);
     }
-
     public IEnumerable<Critic> ReadAllCritics()
     {
-        return Critics;
+        return _Critics;
     }
-
     public IEnumerable<Critic> ReadCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth)
     {
-        var query = Critics.AsEnumerable();
-
+        var query = _Critics.AsQueryable();
         if (!string.IsNullOrWhiteSpace(name))
         {
             query = query.Where(c => c.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
@@ -236,32 +318,118 @@ public class InMemoryRepository : IRepository
 
         return query;
     }
-
-    public void CreateCritic(Critic critic)
+    //Update
+    public void UpdateCritic(Critic critic)
     {
-        critic.Id = Critics.Count + 1;
-        Critics.Add(critic);
+        var existingCritic = ReadCritic(critic.Id);
+        if (existingCritic == null) return;
+        existingCritic.Name = critic.Name;
+        existingCritic.DateOfBirth = critic.DateOfBirth;
+        existingCritic.Age = critic.Age;
+        existingCritic.Country = critic.Country;
+        existingCritic.Gender = critic.Gender;
     }
+    //Delete
+    //not needed
+    
 
     // Review Methods
-    public Review ReadReview(int id)
-    {
-        return Reviews.FirstOrDefault(r => r.Id == id);
-    }
-
-    public IEnumerable<Review> ReadAllReviews()
-    {
-        return Reviews;
-    }
-
-    public IEnumerable<Review> ReadReviewsByAlbum(int albumId)
-    {
-        return Reviews.Where(r => r.Album.Id == albumId);
-    }
-
+    //Create
     public void CreateReview(Review review)
     {
-        review.Id = Reviews.Count + 1;
-        Reviews.Add(review);
+        review.Id = _Reviews.Count + 1;
+        _Reviews.Add(review);
+    }
+    //Read
+    public Review ReadReview(int id)
+    {
+        return _Reviews.FirstOrDefault(r => r.Id == id);
+    }
+    public IEnumerable<Review> ReadAllReviews()
+    {
+        return _Reviews;
+    }
+    public IEnumerable<Review> ReadReviewsByAlbum(int albumId)
+    {
+        return _Reviews.Where(r => r.Album.Id == albumId);
+    }
+    //Update
+    public void UpdateReview(Review review)
+    {
+        var existingReview = ReadReview(review.Id);
+        if (existingReview == null) return;
+        //Eigenlijk alleen maar rating update nodig maar voor de zekerheid.
+        existingReview.Title = review.Title;
+        existingReview.Rating = review.Rating;
+        existingReview.PublishingDate = review.PublishingDate;
+        existingReview.Platform = review.Platform;
+    }
+    //Delete
+    //not needed
+    
+    // Publisher Methods
+    //Create
+    public void CreatePublisher(Publisher publisher)
+    {
+        publisher.Id = _Publishers.Count + 1;
+        _Publishers.Add(publisher);
+    }
+    //Read
+    public Publisher ReadPublisher(int id)
+    {
+        return _Publishers.FirstOrDefault(p => p.Id == id);
+    }
+    public IEnumerable<Publisher> ReadAllPublishers()
+    {
+        return _Publishers;
+    }
+    public IEnumerable<Publisher> ReadPublishersByName(string name)
+    {
+        return _Publishers.Where(p => p.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+    }
+    //Update
+    public void UpdatePublisher(Publisher publisher)
+    {
+        var existingPublisher = ReadPublisher(publisher.Id);
+        if (existingPublisher == null) return;
+        existingPublisher.Name = publisher.Name;
+        existingPublisher.Country = publisher.Country;
+        existingPublisher.MarketValue = publisher.MarketValue;
+        existingPublisher.CEOName = publisher.CEOName;
+        existingPublisher.YearFounded = publisher.YearFounded;
+        existingPublisher.RegisteredAddress = publisher.RegisteredAddress;
+        existingPublisher.NumberOfEmployees = publisher.NumberOfEmployees;
+    }
+    //Delete
+    //not needed
+    
+    // ReviewAssignment Methods
+    //Create
+    public void CreateReviewAssignment(ReviewAssignment reviewAssignment)
+    {
+        reviewAssignment.Id = _ReviewAssignments.Count + 1;
+        _ReviewAssignments.Add(reviewAssignment);
+    }
+    //Read
+    public ReviewAssignment ReadReviewAssignment(int id)
+    {
+        return _ReviewAssignments.FirstOrDefault(ra => ra.Id == id);
+    }
+    public IEnumerable<ReviewAssignment> ReadAllReviewAssignments()
+    {
+        return _ReviewAssignments;
+    }
+    //Update
+    //Not needed
+    
+    //Delete
+    public void DeleteReviewAssignment(int reviewId, int criticId)
+    {
+        var reviewAssignment = _ReviewAssignments
+            .FirstOrDefault(ra => ra.Review.Id == reviewId && ra.Critic.Id == criticId);
+        if (reviewAssignment != null)
+        {
+            _ReviewAssignments.Remove(reviewAssignment);
+        }
     }
 }

@@ -14,21 +14,7 @@ public class Manager : IManager
         }
 
         // Album Methods
-        public Album GetAlbum(int id)
-        {
-            return _repository.ReadAlbum(id);
-        }
-
-        public IEnumerable<Album> GetAllAlbums()
-        {
-            return _repository.ReadAllAlbums();
-        }
-
-        public IEnumerable<Album> GetAlbumsByArtist(string artist)
-        {
-            return _repository.ReadAlbumsByArtist(artist);
-        }
-
+        //Add
         public Album AddAlbum(string title, string artist, AlbumType albumType, DateOnly releaseDate, int duration, int numberOfTracks, double firstWeekSales, int? ratingAOTY)
         {
             var album = new Album
@@ -57,23 +43,38 @@ public class Manager : IManager
             return album;
           
         }
+        //Get
+        public Album GetAlbum(int id)
+        {
+            return _repository.ReadAlbum(id);
+        }
+        public IEnumerable<Album> GetAllAlbums()
+        {
+            return _repository.ReadAllAlbums();
+        }
+        public IEnumerable<Album> GetAlbumsByArtist(string artist)
+        {
+            return _repository.ReadAlbumsByArtist(artist);
+        }
+        //Change
+        public void ChangeAlbum(Album album)
+        {
+            // Validate album
+            var validationResults = new List<ValidationResult>();
+            var context = new ValidationContext(album);
+            if (!Validator.TryValidateObject(album, context, validationResults, true))
+            {
+                throw new ValidationException(validationResults.First().ErrorMessage);
+            }
+            
+            _repository.UpdateAlbum(album);
+        }
+        //Remove
+        //not needed
+       
 
         // Critic Methods
-        public Critic GetCritic(int id)
-        {
-            return _repository.ReadCritic(id);
-        }
-
-        public IEnumerable<Critic> GetAllCritics()
-        {
-            return _repository.ReadAllCritics();
-        }
-
-        public IEnumerable<Critic> GetCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth)
-        {
-            return _repository.ReadCriticsByNameAndDateOfBirth(name, dateOfBirth);
-        }
-
+        //Add
         public Critic AddCritic(string name, char gender, int age, string country, DateOnly dateOfBirth)
         {
             var critic = new Critic
@@ -84,28 +85,41 @@ public class Manager : IManager
                 Country = country,
                 DateOfBirth = dateOfBirth
             };
-
             
             _repository.CreateCritic(critic);
             return critic;
         }
-
-        // Review Methods
-        public Review GetReview(int id)
+        //Get
+        public Critic GetCritic(int id)
         {
-            return _repository.ReadReview(id);
+            return _repository.ReadCritic(id);
         }
-
-        public IEnumerable<Review> GetAllReviews()
+        public IEnumerable<Critic> GetAllCritics()
         {
-            return _repository.ReadAllReviews();
+            return _repository.ReadAllCritics();
         }
-
-        public IEnumerable<Review> GetReviewsByAlbum(int albumId)
+        public IEnumerable<Critic> GetCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth)
         {
-            return _repository.ReadReviewsByAlbum(albumId);
+            return _repository.ReadCriticsByNameAndDateOfBirth(name, dateOfBirth);
         }
+        //Change
+        public void ChangeCritic(Critic critic)
+        {
+            // Validate critic
+            var validationResults = new List<ValidationResult>();
+            var context = new ValidationContext(critic);
+            if (!Validator.TryValidateObject(critic, context, validationResults, true))
+            {
+                throw new ValidationException(validationResults.First().ErrorMessage);
+            }
+            _repository.UpdateCritic(critic);
+        }
+        //Remove
+        //not needed
+
         
+        // Review Methods
+        //Add
         //TODO: maak het zodat het de nieuwe review class attributes gebruikt
         public Review AddReview(int albumId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform)
         {
@@ -134,6 +148,129 @@ public class Manager : IManager
             _repository.CreateReview(review);
             return review;
         }
+        //Get
+        public Review GetReview(int id)
+        {
+            return _repository.ReadReview(id);
+        }
+        public IEnumerable<Review> GetAllReviews()
+        {
+            return _repository.ReadAllReviews();
+        }
+        public IEnumerable<Review> GetReviewsByAlbum(int albumId)
+        {
+            return _repository.ReadReviewsByAlbum(albumId);
+        }
+        //Change
+        public void ChangeReview(Review review)
+        {
+            // Validate review
+            var validationResults = new List<ValidationResult>();
+            var context = new ValidationContext(review);
+            if (!Validator.TryValidateObject(review, context, validationResults, true))
+            {
+                throw new ValidationException(validationResults.First().ErrorMessage);
+            }
+            _repository.UpdateReview(review);
+        }
+        //Remove
+        //not needed
         
-        //TODO: alle CRUD voor reviewAssignment en publisher maken
+        //Publisher Methods
+        //Add
+        public Publisher AddPublisher(string name, decimal marketValue, string ceoName, int yearFounded, string registeredAddress, int numberOfEmployees, string country)
+        {
+            var publisher = new Publisher
+            {
+                Name = name,
+                MarketValue = marketValue,
+                CEOName = ceoName,
+                YearFounded = yearFounded,
+                RegisteredAddress = registeredAddress,
+                NumberOfEmployees = numberOfEmployees,
+                Country = country
+            };
+
+            // Validate publisher
+            var validationResults = new List<ValidationResult>();
+            var context = new ValidationContext(publisher);
+            if (!Validator.TryValidateObject(publisher, context, validationResults, true))
+            {
+                throw new ValidationException(validationResults.First().ErrorMessage);
+            }
+
+            _repository.CreatePublisher(publisher);
+            return publisher;
+        }
+        //Get
+        public Publisher GetPublisher(int id)
+        {
+            return _repository.ReadPublisher(id);
+        }
+        public IEnumerable<Publisher> GetAllPublishers()
+        {
+            return _repository.ReadAllPublishers();
+        }
+        public IEnumerable<Publisher> GetPublishersByName(string name)
+        {
+            return _repository.ReadPublishersByName(name);
+        }
+        //Change
+        public void ChangePublisher(Publisher publisher)
+        {
+            // Validate publisher
+            var validationResults = new List<ValidationResult>();
+            var context = new ValidationContext(publisher);
+            if (!Validator.TryValidateObject(publisher, context, validationResults, true))
+            {
+                throw new ValidationException(validationResults.First().ErrorMessage);
+            }
+            _repository.UpdatePublisher(publisher);
+        }
+        //Remove
+        //not needed
+       
+        // ReviewAssignment Methods
+        //Add
+        public ReviewAssignment AddReviewAssignment(int reviewId, int criticId, string comments)
+        {
+            var review = _repository.ReadReview(reviewId);
+            if (review == null)
+                throw new ArgumentException($"Review with Id {reviewId} does not exist.");
+
+            var critic = _repository.ReadCritic(criticId);
+            if (critic == null)
+                throw new ArgumentException($"Critic with Id {criticId} does not exist.");
+
+            var reviewAssignment = new ReviewAssignment
+            {
+                Review = review,
+                Critic = critic,
+                ReviewDate =  DateTime.Now,
+                Comments = comments
+            };
+
+            _repository.CreateReviewAssignment(reviewAssignment);
+            return reviewAssignment;
+        }
+        //Get
+        public ReviewAssignment GetReviewAssignment(int id)
+        {
+            return _repository.ReadReviewAssignment(id);
+        }
+        public IEnumerable<ReviewAssignment> GetAllReviewAssignments()
+        {
+            return _repository.ReadAllReviewAssignments();
+        }
+        //Change
+        //not needed (maybe later for editing comments)
+        
+        //Remove
+        public void RemoveReviewAssignment(int reviewId, int criticId)
+        {
+            if (reviewId <= 0 || criticId <= 0)
+                throw new ArgumentException("ReviewId and CriticId must be greater than zero.");
+
+            _repository.DeleteReviewAssignment(reviewId, criticId);
+        }
 }
