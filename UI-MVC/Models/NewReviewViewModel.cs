@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace ReviewManagement.UI.MVC.Models;
 
@@ -32,6 +33,10 @@ public class NewReviewViewModel : IValidatableObject
     public string Platform { get; set; }
     
     //not sure about this one yet public string UserId { get; set; }
+    
+    public IEnumerable<SelectListItem> Albums { get; set; } = new List<SelectListItem>();
+    public IEnumerable<SelectListItem> Critics { get; set; } = new List<SelectListItem>();
+    public IEnumerable<SelectListItem> Publishers { get; set; } = new List<SelectListItem>();
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

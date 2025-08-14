@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using ReviewManagement.BL;
 using ReviewManagement.UI.MVC.Models;
 
@@ -24,7 +25,16 @@ public class ReviewController : Controller
     [HttpGet]
     public ViewResult Add()
     {
-        return View();
+        var model = new NewReviewViewModel
+        {
+            Albums = _manager.GetAllAlbums()
+                .Select(a => new SelectListItem { Value = a.Id.ToString(), Text = a.Title }),
+            Critics = _manager.GetAllCritics()
+                .Select(c => new SelectListItem { Value = c.Id.ToString(), Text = c.Name }),
+            Publishers = _manager.GetAllPublishers()
+                .Select(p => new SelectListItem { Value = p.Id.ToString(), Text = p.Name })
+        };
+        return View(model);
     }
     
     //[Authorize]

@@ -22,7 +22,8 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetRequiredService<ReviewManagementDbContext>();
-    if (appDbContext.CreateDatabase(true))
+    // Only create and seed if the database does not exist
+    if (appDbContext.Database.EnsureCreated())
     {
         /*
         // Identity
