@@ -1,4 +1,5 @@
-﻿using ReviewManagement.BL.Domain;
+﻿using Microsoft.EntityFrameworkCore;
+using ReviewManagement.BL.Domain;
 
 namespace ReviewManagement.DAL.EF;
 
@@ -34,6 +35,14 @@ public class Repository: IRepository
     public IEnumerable<Album> ReadAlbumsByArtist(string artist)
     {
         var albums = _context.Albums.Where(album => album.Artist.Contains(artist)).ToList();
+        return albums;
+    }
+    //Sprint 4 Eager Loading
+    public IEnumerable<Album> ReadAllAlbumsWithReviews()
+    {
+        var albums = _context.Albums
+            .Include(album => album.Reviews)
+            .ToList();
         return albums;
     }
     //Update
@@ -79,6 +88,14 @@ public class Repository: IRepository
         }
         return query.ToList();
     }
+    //Sprint 4 Eager Loading
+    public IEnumerable<Critic> ReadAllCriticsWithReviewAssignments()
+    {
+        return _context.Critics
+            .Include(critic => critic.ReviewAssignments)
+            .ThenInclude(reviewassignment => reviewassignment.Review)
+            .ToList();
+    }
     //Update
     public void UpdateCritic(Critic critic)
     {
@@ -113,6 +130,22 @@ public class Repository: IRepository
     {
         var reviews = _context.Reviews.Where(review => review.Album.Id == albumId).ToList();
         return reviews;
+    }
+    //Sprint 4 Eager Loading
+    public IEnumerable<Review> ReadAllReviewsWithCriticAndAlbum()
+    {
+        return _context.Reviews
+            .Include(review => review.Album)
+            .Include(review => review.ReviewAssignments)
+            .ThenInclude(reviewassignment => reviewassignment.Critic)
+            .ToList();
+    }
+    public IEnumerable<Review> ReadReviewsOfCritic(int criticId)
+    {
+        return _context.ReviewAssignments
+            .Where(reviewassignment => reviewassignment.CriticId == criticId)
+            .Select(reviewassignment => reviewassignment.Review)
+            .ToList();
     }
     //Update
     public void UpdateReview(Review review)

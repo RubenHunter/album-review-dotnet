@@ -11,6 +11,8 @@ public interface IRepository
     Album ReadAlbum(int id);
     IEnumerable<Album> ReadAllAlbums();
     IEnumerable<Album> ReadAlbumsByArtist(string artist);
+    //Sprint 4 Eager Loading
+    IEnumerable<Album> ReadAllAlbumsWithReviews();
     //Update
     void UpdateAlbum(Album album);
     //Delete
@@ -24,6 +26,8 @@ public interface IRepository
     Critic ReadCritic(int id);
     IEnumerable<Critic> ReadAllCritics();
     IEnumerable<Critic> ReadCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth);
+    //Sprint 4 Eager Loading
+    IEnumerable<Critic> ReadAllCriticsWithReviewAssignments();
     //Update
     void UpdateCritic(Critic critic);
     //Delete
@@ -36,6 +40,9 @@ public interface IRepository
     Review ReadReview(int id);
     IEnumerable<Review> ReadAllReviews();
     IEnumerable<Review> ReadReviewsByAlbum(int albumId);
+    //Sprint 4 Eager Loading
+    IEnumerable<Review> ReadAllReviewsWithCriticAndAlbum();
+    IEnumerable<Review> ReadReviewsOfCritic(int criticId);
     //Update
     void UpdateReview(Review review);
     //Delete

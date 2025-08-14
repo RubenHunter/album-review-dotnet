@@ -44,5 +44,40 @@ public class ReviewManagementDbContext: IdentityDbContext
         return Database.EnsureCreated(); // Return true if the database was created, false if it already existed
     }
     
+    //Sprint 4
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        
+        // ReviewAssignment relationships
+        modelBuilder.Entity<ReviewAssignment>()
+            .HasKey(ra => ra.Id);
+
+        modelBuilder.Entity<ReviewAssignment>()
+            .HasOne(ra => ra.Review)
+            .WithMany(r => r.ReviewAssignments)
+            .HasForeignKey(ra => ra.ReviewId);
+
+        modelBuilder.Entity<ReviewAssignment>()
+            .HasOne(ra => ra.Critic)
+            .WithMany(c => c.ReviewAssignments)
+            .HasForeignKey(ra => ra.CriticId);
+
+        // Review and Publisher relationship
+        modelBuilder.Entity<Review>()
+            .HasOne(r => r.Publisher)
+            .WithMany(p => p.Reviews)
+            .HasForeignKey(r => r.PublisherId);
+
+        // Album and Review relationship
+        modelBuilder.Entity<Review>()
+            .HasOne(r => r.Album)
+            .WithMany(a => a.Reviews)
+            .HasForeignKey(r => r.AlbumId);
+
+        modelBuilder.Entity<Review>()
+            .Property(r => r.Id)
+            .ValueGeneratedOnAdd();
+    }
     
 }

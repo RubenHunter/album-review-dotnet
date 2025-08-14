@@ -53,6 +53,21 @@ public class ConsoleUi
                     case 6:
                         AddCritic();
                         break;
+                    case 7 :
+                        AddReviewToCritic();
+                        break;
+                    case 8:
+                        RemoveReviewFromCritic();
+                        break;
+                    case 9:
+                        ShowAllAlbumsWithReviews();
+                        break;
+                    case 10:
+                        ShowAllCriticsWithReviewAssignments();
+                        break;
+                    case 11:
+                        ShowAllReviewsWithCriticAndAlbum();
+                        break;
                     default:
                         Console.WriteLine("Invalid choice. Please select a number between 0 and 6.");
                         break;
@@ -71,7 +86,12 @@ public class ConsoleUi
             Console.WriteLine("4) Show critics by name and/or date of birth");
             Console.WriteLine("5) Add an album");
             Console.WriteLine("6) Add a critic");
-            Console.Write("Choice (0-6): ");
+            Console.WriteLine("7) Add review to critic");
+            Console.WriteLine("8) Remove review from critic");
+            Console.WriteLine("9) Show all albums with reviews");
+            Console.WriteLine("10) Show all critics with review assignments");
+            Console.WriteLine("11) Show all reviews with critic and album");
+            Console.Write("Choice (0-11): ");
         }
 
         private void ShowAllAlbums()
@@ -277,5 +297,180 @@ public class ConsoleUi
             }
         }
 
+        private void ShowAllAlbumsWithReviews()
+        {
+            Console.WriteLine("All Albums with Reviews");
+            Console.WriteLine("========================");
+            foreach (var album in _manager.GetAllAlbumsWithReviews())
+            {
+                Console.WriteLine(album);
+                if (album.Reviews.Any())
+                {
+                    foreach (var review in album.Reviews)
+                    {
+                        Console.WriteLine($"  - {review}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("  No reviews available for this album.");
+                }
+            }
+        }
+        
+        private void ShowAllCriticsWithReviewAssignments()
+        {
+            Console.WriteLine("All Critics with Review Assignments");
+            Console.WriteLine("===================================");
+            foreach (var critic in _manager.GetAllCriticsWithReviewAssignments())
+            {
+                Console.WriteLine(critic);
+                if (critic.ReviewAssignments.Any())
+                {
+                    foreach (var reviewAssignment in critic.ReviewAssignments)
+                    {
+                        Console.WriteLine($"  Review: {reviewAssignment.Review.Title} - {reviewAssignment.Comments}");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("  No review assignments available for this critic.");
+                }
+            }
+        }
+        
+        private void ShowAllReviewsWithCriticAndAlbum()
+        {
+            Console.WriteLine("All Reviews with Critic and Album");
+            Console.WriteLine("==================================");
+            foreach (var review in _manager.GetAllReviewsWithCriticAndAlbum())
+            {
+                Console.WriteLine($"Review: {review.Title} - {review.Rating}");
+                Console.WriteLine($"  Album: {review.Album.Title} by {review.Album.Artist}");
+                foreach (var reviewAssignment in review.ReviewAssignments)
+                {
+                    Console.WriteLine($"  Critic: {reviewAssignment.Critic.Name} - {reviewAssignment.Comments}");
+                }
+            }
+        }
+        
+        private void AddReviewToCritic()
+        {
+            Console.WriteLine("Add Review to Critic");
+            Console.WriteLine("=====================");
+            
+            Console.WriteLine("Which critic would you like to add a review to?");
+            var critics = _manager.GetAllCritics();
+            foreach (var critic in critics)
+            {
+                Console.WriteLine($"[{critic.Id}] {critic.Name}");
+            }
+            Console.Write("Please enter a critic ID: ");
+            if (!int.TryParse(Console.ReadLine(), out int criticId))
+            {
+                Console.WriteLine("Invalid Engine ID. Please enter a valid number.");
+                return;
+            }
+            var critic2 = critics.FirstOrDefault(c => c.Id == criticId);
+            if (critic2 == null)
+            {
+                Console.WriteLine($"No critic found with ID {criticId}. Please try again.");
+                return;
+            }
+            
+            Console.WriteLine("Which review would you like to assign to this critic?");
+            var reviews = _manager.GetAllReviews();
+            foreach (var review in reviews)
+            {
+                Console.WriteLine($"[{review.Id}] {review.Title}");
+            }
+            Console.Write("Please enter a review ID: ");
+            if (!int.TryParse(Console.ReadLine(), out int reviewId))
+            {
+                Console.WriteLine("Invalid Review ID. Please enter a valid number.");
+                return;
+            }
+            var review2 = reviews.FirstOrDefault(r => r.Id == reviewId);
+            if (review2 == null)
+            {
+                Console.WriteLine($"No review found with ID {reviewId}. Please try again.");
+                return;
+            }
+            Console.Write("(optional) Enter comments for the review assignment: ");
+            string comments = Console.ReadLine();
+            
+            try
+            {
+                _manager.AddReviewAssignment(reviewId, criticId, comments);
+                Console.WriteLine($"Review '{review2.Title}' has been successfully assigned to Critic '{critic2.Name}'.");
+                Console.WriteLine(' ');
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error assigning review: {ex.Message}");
+            }
+        }
+        
+        private void RemoveReviewFromCritic()
+        {
+            Console.WriteLine("Remove Review from Critic");
+            Console.WriteLine("==========================");
+
+            Console.WriteLine("Which critic would you like to remove a review from?");
+            
+            var critics = _manager.GetAllCritics();
+            foreach (var critic in critics)
+            {
+                Console.WriteLine($"[{critic.Id}] {critic.Name}");
+            }
+            Console.Write("Please enter a critic ID: ");
+            if (!int.TryParse(Console.ReadLine(), out int criticId))
+            {
+                Console.WriteLine("Invalid Engine ID. Please enter a valid number.");
+                return;
+            }
+            var critic2 = critics.FirstOrDefault(c => c.Id == criticId);
+            if (critic2 == null)
+            {
+                Console.WriteLine($"No critic found with ID {criticId}. Please try again.");
+                return;
+            }
+            
+            var reviews = _manager.GetReviewsOfCritic(criticId);
+            if (!reviews.Any())
+            {
+                Console.WriteLine($"No reviews found for Critic with ID {criticId}. Please try again.");
+                return;
+            }
+            Console.WriteLine($"Reviews for Critic {critic2.Name}:");
+            foreach (var review in reviews)
+            {
+                Console.WriteLine($"[{review.Id}] {review.Title}");
+            }
+            Console.WriteLine("Which review would you like to remove from this critic?");
+            Console.WriteLine("Please enter a review ID: ");
+            if (!int.TryParse(Console.ReadLine(), out int reviewId))
+            {
+                Console.WriteLine("Invalid review ID. Please enter a valid number.");
+                return;
+            }
+            var review2 = reviews.FirstOrDefault(r => r.Id == reviewId);
+            if (review2 == null)
+            {
+                Console.WriteLine($"No review found with ID {reviewId} for Critic {critic2.Name}. Please try again.");
+                return;
+            }
+            
+            try
+            {
+                _manager.RemoveReviewAssignment(reviewId, criticId);
+                Console.WriteLine($"Review with ID {reviewId} removed from Critic with ID {criticId}.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error removing review: {ex.Message}");
+            }
+        }
+        
 
 }

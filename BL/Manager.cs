@@ -56,6 +56,11 @@ public class Manager : IManager
         {
             return _repository.ReadAlbumsByArtist(artist);
         }
+        //Sprint 4 Eager Loading
+        public IEnumerable<Album> GetAllAlbumsWithReviews()
+        {
+            return _repository.ReadAllAlbumsWithReviews();
+        }
         //Change
         public void ChangeAlbum(Album album)
         {
@@ -101,6 +106,11 @@ public class Manager : IManager
         public IEnumerable<Critic> GetCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth)
         {
             return _repository.ReadCriticsByNameAndDateOfBirth(name, dateOfBirth);
+        }
+        //Sprint 4 Eager Loading
+        public IEnumerable<Critic> GetAllCriticsWithReviewAssignments()
+        {
+            return _repository.ReadAllCriticsWithReviewAssignments();
         }
         //Change
         public void ChangeCritic(Critic critic)
@@ -160,6 +170,15 @@ public class Manager : IManager
         public IEnumerable<Review> GetReviewsByAlbum(int albumId)
         {
             return _repository.ReadReviewsByAlbum(albumId);
+        }
+        //Sprint 4 Eager Loading
+        public IEnumerable<Review> GetAllReviewsWithCriticAndAlbum()
+        {
+            return _repository.ReadAllReviewsWithCriticAndAlbum();
+        }
+        public IEnumerable<Review> GetReviewsOfCritic(int criticId)
+        {
+            return _repository.ReadReviewsOfCritic(criticId);
         }
         //Change
         public void ChangeReview(Review review)

@@ -269,6 +269,12 @@ public class InMemoryRepository : IRepository
     {
         return _Albums.Where(a => a.Artist.Equals(artist, StringComparison.OrdinalIgnoreCase));
     }
+
+    public IEnumerable<Album> ReadAllAlbumsWithReviews()
+    {
+        throw new NotImplementedException();
+    }
+
     //Update
     public void UpdateAlbum(Album album)
     {
@@ -318,6 +324,12 @@ public class InMemoryRepository : IRepository
 
         return query;
     }
+    
+    public IEnumerable<Critic> ReadAllCriticsWithReviewAssignments()
+    {
+        throw new NotImplementedException();
+    }
+
     //Update
     public void UpdateCritic(Critic critic)
     {
@@ -353,6 +365,17 @@ public class InMemoryRepository : IRepository
     {
         return _Reviews.Where(r => r.Album.Id == albumId);
     }
+
+    public IEnumerable<Review> ReadAllReviewsWithCriticAndAlbum()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Review> ReadReviewsOfCritic(int criticId)
+    {
+        throw new NotImplementedException();
+    }
+
     //Update
     public void UpdateReview(Review review)
     {

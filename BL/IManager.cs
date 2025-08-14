@@ -12,6 +12,8 @@ public interface IManager
     Album GetAlbum(int id);
     IEnumerable<Album> GetAllAlbums();
     IEnumerable<Album> GetAlbumsByArtist(string artist);
+    //Sprint 4 Eager Loading
+    IEnumerable<Album> GetAllAlbumsWithReviews();
     //Change
     void ChangeAlbum(Album album);
     //Remove
@@ -24,6 +26,8 @@ public interface IManager
     Critic GetCritic(int id);
     IEnumerable<Critic> GetAllCritics();
     IEnumerable<Critic> GetCriticsByNameAndDateOfBirth(string name, DateOnly? dateOfBirth);
+    //Sprint 4 Eager Loading
+    IEnumerable<Critic> GetAllCriticsWithReviewAssignments();
     //Change
     void ChangeCritic(Critic critic);
     //Remove
@@ -36,6 +40,9 @@ public interface IManager
     Review GetReview(int id);
     IEnumerable<Review> GetAllReviews();
     IEnumerable<Review> GetReviewsByAlbum(int albumId);
+    //Sprint 4 Eager Loading
+    IEnumerable<Review> GetAllReviewsWithCriticAndAlbum();
+    IEnumerable<Review> GetReviewsOfCritic(int criticId);
     //Change
     void ChangeReview(Review review);
     //Remove

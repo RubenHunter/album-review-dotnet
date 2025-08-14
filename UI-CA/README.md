@@ -53,3 +53,17 @@ WHERE "c"."DateOfBirth" = @__dateOfBirth_0
 SELECT "c"."Id", "c"."Name", "c"."Gender", "c"."Age", "c"."Country", "c"."DateOfBirth"
 FROM "Critics" AS "c"
 ```
+
+## Sprint 4
+
+```mermaid
+classDiagram
+  class Album 
+  class Critic 
+  class Review 
+  class ReviewAssignment
+  
+  Album "1" -- "*" Review
+  Critic "1" -- "*" ReviewAssignment
+  Review "1" -- "*" ReviewAssignment
+```
