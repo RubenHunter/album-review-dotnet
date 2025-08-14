@@ -43,6 +43,9 @@ public interface IRepository
     //Sprint 4 Eager Loading
     IEnumerable<Review> ReadAllReviewsWithCriticAndAlbum();
     IEnumerable<Review> ReadReviewsOfCritic(int criticId);
+    //Sprint 5
+    Review ReadReviewWithCritics(int id);
+    IEnumerable<Review> ReadAllReviewsWithAlbums();
     //Update
     void UpdateReview(Review review);
     //Delete

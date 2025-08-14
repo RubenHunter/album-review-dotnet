@@ -1,0 +1,64 @@
+﻿@model ReviewManagement.BL.Domain.Review
+
+@{
+ViewData["Title"] = "Review Details";
+}
+
+<h1>Review Details</h1>
+
+<table class="table">
+    <tr>
+        <th>Title</th>
+        <td>@Model.Title</td>
+    </tr>
+    <tr>
+        <th>Album</th>
+        <td>@(Model.Album != null ? Model.Album.Title : "Unknown Album")</td>
+    </tr>
+    <tr>
+        <th>Rating</th>
+        <td>@(Model.Rating.HasValue ? Model.Rating.ToString() : "unknown")</td>
+    </tr>
+    <tr>
+        <th>Publishing Date</th>
+        <td>@Model.PublishingDate.ToString("dd/MM/yyyy")</td>
+    </tr>
+    <tr>
+        <th>Platform</th>
+        <td>@Model.Platform</td>
+    </tr>
+    <<tr>
+        <th>Publisher</th>
+        <td>@(Model.Publisher != null ? Model.Publisher.Name : "Unknown Publisher")</td>
+    </tr>
+</table>
+
+<h2>Critics</h2>
+<table class="table">
+    <thead>
+    <tr>
+        <th>Review Date</th>
+        <th>Comments</th>
+        <th>Name</th>
+        <th>Date of Birth</th>
+        <th>Details</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var assignment in Model.ReviewAssignments)
+    {
+    <tr>
+        <td>@assignment.ReviewDate.ToString("dd/MM/yyyy")</td>
+        <td>@assignment.Comments</td>
+        <td>@assignment.Critic.Name</td>
+        <td>@assignment.Critic.DateOfBirth.ToString("dd/MM/yyyy")</td>
+        <td>
+            <a class="btn btn-primary btn-sm" asp-controller="Critic" asp-action="Details"
+               asp-route-id="@assignment.Critic.Id">
+                Details
+            </a>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>

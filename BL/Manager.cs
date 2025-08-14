@@ -130,13 +130,18 @@ public class Manager : IManager
         
         // Review Methods
         //Add
-        //TODO: maak het zodat het de nieuwe review class attributes gebruikt
-        public Review AddReview(int albumId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform)
+        public Review AddReview(int albumId, int publisherId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform)
         {
             var album = _repository.ReadAlbum(albumId);
             if (album == null)
                 throw new ArgumentException($"Album with Id {albumId} does not exist.");
 
+            var publisher = _repository.ReadPublisher(publisherId);
+            if (publisher == null)
+            {
+                throw new ArgumentException($"Publisher with Id {publisherId} does not exist.");
+            }
+            
             var critics = new List<Critic>();
             foreach (var criticId in criticIds)
             {
@@ -148,6 +153,9 @@ public class Manager : IManager
 
             var review = new Review
             {
+                PublisherId = publisherId,
+                Publisher = publisher,
+                AlbumId = albumId,
                 Album = album,
                 Title = title,
                 Rating = rating,
@@ -179,6 +187,15 @@ public class Manager : IManager
         public IEnumerable<Review> GetReviewsOfCritic(int criticId)
         {
             return _repository.ReadReviewsOfCritic(criticId);
+        }
+        //Sprint 5
+        public Review GetReviewWithCritics(int id)
+        {
+            return _repository.ReadReviewWithCritics(id);
+        }
+        public IEnumerable<Review> GetAllReviewsWithAlbums()
+        {
+            return _repository.ReadAllReviewsWithAlbums();
         }
         //Change
         public void ChangeReview(Review review)

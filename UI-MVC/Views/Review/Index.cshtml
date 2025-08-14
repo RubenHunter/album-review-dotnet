@@ -1,0 +1,33 @@
+﻿@model IEnumerable<ReviewManagement.BL.Domain.Review>
+
+@{
+    ViewData["Title"] = "All Reviews";
+}
+
+<h1>Review Management</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Album</th>
+        <th>Rating</th>
+        <th>Publishing Date</th>
+        <th>Platform</th>
+        <th>Details</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var review in Model)
+    {
+        <tr>
+            <td>@review.Title</td>
+            <td>@(review.Album != null ? review.Album.Title : "Unknown Album")</td>
+            <td>@(review.Rating.HasValue ? review.Rating.ToString() : "N/A")</td>
+            <td>@review.PublishingDate.ToString("dd/MM/yyyy")</td>
+            <td>@review.Platform</td>
+            <td><a class="btn btn-primary btn-sm" asp-controller="Review" asp-action="Details" asp-route-id="@review.Id">Details</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

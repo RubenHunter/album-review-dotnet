@@ -147,6 +147,22 @@ public class Repository: IRepository
             .Select(reviewassignment => reviewassignment.Review)
             .ToList();
     }
+    //Sprint 5
+    public Review ReadReviewWithCritics(int id)
+    {
+        return _context.Reviews
+            .Include(a => a.Album)
+            .Include(p => p.Publisher)
+            .Include(reviewassignment => reviewassignment.ReviewAssignments)
+            .ThenInclude(critic => critic.Critic)
+            .FirstOrDefault(review => review.Id == id);
+    }
+    public IEnumerable<Review> ReadAllReviewsWithAlbums()
+    {
+        return _context.Reviews
+            .Include(review => review.Album)
+            .ToList();
+    }
     //Update
     public void UpdateReview(Review review)
     {

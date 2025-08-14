@@ -376,6 +376,16 @@ public class InMemoryRepository : IRepository
         throw new NotImplementedException();
     }
 
+    public Review ReadReviewWithCritics(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Review> ReadAllReviewsWithAlbums()
+    {
+        throw new NotImplementedException();
+    }
+
     //Update
     public void UpdateReview(Review review)
     {

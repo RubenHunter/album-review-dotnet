@@ -35,7 +35,7 @@ public interface IManager
 
     // Review Methods
     //Add
-    Review AddReview(int albumId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform);
+    Review AddReview(int albumId, int publisherId,List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform);
     //Get
     Review GetReview(int id);
     IEnumerable<Review> GetAllReviews();
@@ -43,6 +43,9 @@ public interface IManager
     //Sprint 4 Eager Loading
     IEnumerable<Review> GetAllReviewsWithCriticAndAlbum();
     IEnumerable<Review> GetReviewsOfCritic(int criticId);
+    //Sprint 5
+    Review GetReviewWithCritics(int id);
+    IEnumerable<Review> GetAllReviewsWithAlbums();
     //Change
     void ChangeReview(Review review);
     //Remove
