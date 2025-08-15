@@ -6,6 +6,7 @@ ViewData["Title"] = "Critic Details";
 
 <h1>Critic Details</h1>
 
+<input type="hidden" id="criticId" value="@Model.Id" />
 <table class="table">
     <tr>
         <th>Name</th>
@@ -61,5 +62,5 @@ ViewData["Title"] = "Critic Details";
 </form>
 
 @section Scripts {
-    <script src="js/Critic/index.js" ></script>
+    <script src="~/js/Critic/index.js" ></script>
 }

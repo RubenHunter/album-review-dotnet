@@ -67,6 +67,7 @@ classDiagram
   Critic "1" -- "*" ReviewAssignment
   Review "1" -- "*" ReviewAssignment
 ```
+
 ## Sprint 6
 
 ### Nieuwe Publisher
