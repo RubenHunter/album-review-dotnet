@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Publishers";
+}
+
+<h2>Publishers</h2>
+
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Market Value</th>
+        <th>CEO Name</th>
+        <th>Year Founded</th>
+        <th>Registered Address</th>
+        <th>Number Of Employees</th>
+        <th>Country</th>
+    </tr>
+    </thead>
+    <tbody class="publishers-table-body">
+    </tbody>
+</table>
+
+<button class="btn btn-primary" type="button" id="refreshButton">Refresh</button>
+
+@section Scripts {
+    <script src="js/Publisher/index.js"></script>
+}

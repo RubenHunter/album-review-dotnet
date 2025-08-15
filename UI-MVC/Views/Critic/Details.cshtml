@@ -28,3 +28,38 @@ ViewData["Title"] = "Critic Details";
         <td>@Model.DateOfBirth.ToString("dd/MM/yyyy")</td>
     </tr>
 </table>
+
+<h2>Reviews</h2>
+<table id="reviewsTable" class="table table-striped">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Rating</th>
+        <th>Platform</th>
+        <th>Publishing Date</th>
+    </tr>
+    </thead>
+    <tbody id="reviewsTableBody">
+    <!-- Rows will be populated by JavaScript -->
+    </tbody>
+</table>
+
+<h3>Add Review to Critic</h3>
+<form id="addReviewForm">
+    <div class="form-group mb-3">
+        <label for="reviewSelect">Select Review:</label>
+        <select id="reviewSelect" class="form-control" required>
+            <!-- Options will be populated by JavaScript -->
+            <option value="">Choose a review:</option>
+        </select>
+    </div>
+    <div class="form-group mb-3">
+        <label for="comment">Comment:</label>
+        <input type="text" id="comment" name="comment" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
+
+@section Scripts {
+    <script src="js/Critic/index.js" ></script>
+}

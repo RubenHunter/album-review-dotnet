@@ -67,3 +67,44 @@ classDiagram
   Critic "1" -- "*" ReviewAssignment
   Review "1" -- "*" ReviewAssignment
 ```
+## Sprint 6
+
+### Nieuwe Publisher
+
+### Request
+```http request
+POST https://localhost:7034/api/Publishers HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "New Publisher",
+  "marketValue": 10000000,
+  "ceoName": "John Doe",
+  "yearFounded": 2023,
+  "registeredAddress": "123 New Street, New City, NC 12345, USA",
+  "numberOfEmployees": 50,
+  "country": "USA"
+}
+```
+
+### Response
+```http request
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Fri, 15 Aug 2025 14:16:07 GMT
+Server: Kestrel
+Location: https://localhost:7034/api/Publishers/7
+Transfer-Encoding: chunked
+
+{
+  "id": 7,
+  "name": "New Publisher",
+  "marketValue": 10000000,
+  "ceoName": "John Doe",
+  "yearFounded": 2023,
+  "registeredAddress": "123 New Street, New City, NC 12345, USA",
+  "numberOfEmployees": 50,
+  "country": "USA",
+  "reviews": []
+}
+```
