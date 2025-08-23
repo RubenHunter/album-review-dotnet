@@ -35,7 +35,7 @@ public interface IManager
 
     // Review Methods
     //Add
-    Review AddReview(int albumId, int publisherId,List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform);
+    Review AddReview(int albumId, int publisherId,List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform, string dataOwner);
     //Get
     Review GetReview(int id);
     IEnumerable<Review> GetAllReviews();

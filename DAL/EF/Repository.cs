@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using ReviewManagement.BL.Domain;
 
 namespace ReviewManagement.DAL.EF;
@@ -230,6 +231,7 @@ public class Repository: IRepository
     //not needed
     
     //Delete
+    //RA id meegeven
     public void DeleteReviewAssignment(int reviewId, int criticId)
     {
         var reviewAssignment = _context.ReviewAssignments
@@ -241,4 +243,12 @@ public class Repository: IRepository
         _context.ReviewAssignments.Remove(reviewAssignment);
         _context.SaveChanges();
     }
+    
+    
+    //Sprint 7
+    public IdentityUser ReadUser(string dataOwner)
+    {
+        return _context.Users.SingleOrDefault(u => u.UserName == dataOwner);
+    }
+    
 }

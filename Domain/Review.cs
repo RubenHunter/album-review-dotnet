@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace ReviewManagement.BL.Domain;
 
@@ -33,12 +34,8 @@ public class Review : IValidatableObject
     [Required(ErrorMessage = "Platform is required.")]
     public string Platform { get; set; } // Scalar property
     
-    /*
-     for later
-     // Link to the ASP.NET Identity user
-    public string UserId { get; set; }
-    public User User { get; set; }
-     */
+    [Required]
+    public IdentityUser User { get; set; }
     
     // Navigation property
     public ICollection<ReviewAssignment> ReviewAssignments { get; set; }

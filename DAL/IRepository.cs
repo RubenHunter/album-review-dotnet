@@ -1,4 +1,5 @@
-﻿using ReviewManagement.BL.Domain;
+﻿using Microsoft.AspNetCore.Identity;
+using ReviewManagement.BL.Domain;
 
 namespace ReviewManagement.DAL;
 
@@ -76,4 +77,7 @@ public interface IRepository
     //Delete
     void DeleteReviewAssignment(int reviewId, int criticId);
     
+    
+    //Sprint 7
+    public IdentityUser ReadUser(string userId);
 }

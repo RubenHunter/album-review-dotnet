@@ -130,7 +130,7 @@ public class Manager : IManager
         
         // Review Methods
         //Add
-        public Review AddReview(int albumId, int publisherId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform)
+        public Review AddReview(int albumId, int publisherId, List<int> criticIds, string title, int? rating, DateOnly publishingDate, string platform, string dataOwner)
         {
             var album = _repository.ReadAlbum(albumId);
             if (album == null)
@@ -160,7 +160,8 @@ public class Manager : IManager
                 Title = title,
                 Rating = rating,
                 PublishingDate = publishingDate,
-                Platform = platform
+                Platform = platform,
+                User = _repository.ReadUser(dataOwner)
             };
             
             _repository.CreateReview(review);

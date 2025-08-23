@@ -13,13 +13,13 @@ public class DataSeeder
                 !context.Publishers.Any() &&
                 !context.ReviewAssignments.Any())
             {
-                /*
-                var user1 = motorManagementDbContext.Users.Where(u => u.UserName == "user1@kdg.be").SingleOrDefault();
-                var user2 = motorManagementDbContext.Users.Where(u => u.UserName == "user2@kdg.be").SingleOrDefault();
-                var user3 = motorManagementDbContext.Users.Where(u => u.UserName == "user3@kdg.be").SingleOrDefault();
-                var user4 = motorManagementDbContext.Users.Where(u => u.UserName == "user4@kdg.be").SingleOrDefault();
-                var user5 = motorManagementDbContext.Users.Where(u => u.UserName == "user5@kdg.be").SingleOrDefault();
-                */
+                
+                var user1 = context.Users.Where(u => u.UserName == "user1@kdg.be").SingleOrDefault();
+                var user2 = context.Users.Where(u => u.UserName == "user2@kdg.be").SingleOrDefault();
+                var user3 = context.Users.Where(u => u.UserName == "user3@kdg.be").SingleOrDefault();
+                var user4 = context.Users.Where(u => u.UserName == "user4@kdg.be").SingleOrDefault();
+                var user5 = context.Users.Where(u => u.UserName == "user5@kdg.be").SingleOrDefault();
+                
                 
                 // Create sample data for Albums
                 var album1 = new Album
@@ -171,7 +171,7 @@ public class DataSeeder
                     Rating = 10,
                     PublishingDate = new DateOnly(1973, 4, 1),
                     Platform = "Print",
-                    //UserId = users[0].Id
+                    User = user1
                 };
                 var review2 = new Review
                 {
@@ -181,7 +181,7 @@ public class DataSeeder
                     Rating = 9,
                     PublishingDate = new DateOnly(1969, 10, 1),
                     Platform = "Print",
-                    //UserId = users[2].Id
+                    User = user3
                 };
                 var review3 = new Review
                 {
@@ -191,7 +191,7 @@ public class DataSeeder
                     Rating = 10,
                     PublishingDate = new DateOnly(1982, 12, 1),
                     Platform = "Print",
-                    //UserId = users[5].Id
+                    User = user4
                 };
                 var review4 = new Review
                 {
@@ -201,7 +201,7 @@ public class DataSeeder
                     Rating = 9,
                     PublishingDate = new DateOnly(1980, 8, 1),
                     Platform = "Print",
-                    //UserId = users[4].Id
+                    User = user5
                 };
 
                 // Additional Reviews
@@ -213,7 +213,7 @@ public class DataSeeder
                     Rating = 8,
                     PublishingDate = new DateOnly(1973, 5, 1),
                     Platform = "Online",
-                    //UserId = users[4].Id
+                    User = user1
                 };
                 var review6 = new Review
                 {
@@ -223,7 +223,7 @@ public class DataSeeder
                     Rating = 9,
                     PublishingDate = new DateOnly(1969, 11, 1),
                     Platform = "Online",
-                    //UserId = users[1].Id
+                    User = user2
                 };
                 var review7 = new Review
                 {
@@ -233,7 +233,7 @@ public class DataSeeder
                     Rating = 10,
                     PublishingDate = new DateOnly(1982, 1, 1),
                     Platform = "Online",
-                    //UserId = users[1].Id
+                    User = user2
                 };
                 var review8 = new Review
                 {
@@ -243,7 +243,7 @@ public class DataSeeder
                     Rating = 9,
                     PublishingDate = new DateOnly(1980, 9, 1),
                     Platform = "Online",
-                    //UserId = users[1].Id
+                    User = user2
                 };
                 var review9 = new Review
                 {
@@ -253,7 +253,7 @@ public class DataSeeder
                     Rating = 10,
                     PublishingDate = new DateOnly(1973, 6, 1),
                     Platform = "Print",
-                    //UserId = users[2].Id
+                    User = user1
                 };
                 var review10 = new Review
                 {
@@ -263,7 +263,7 @@ public class DataSeeder
                     Rating = 9,
                     PublishingDate = new DateOnly(1969, 12, 1),
                     Platform = "Print",
-                    //UserId = users[0].Id
+                    User = user1
                 };
                 var review11 = new Review
                 {
@@ -273,7 +273,7 @@ public class DataSeeder
                     Rating = 10,
                     PublishingDate = new DateOnly(1982, 2, 1),
                     Platform = "Print",
-                    //UserId = users[3].Id
+                    User = user3
                 };
 
                 // Create sample ReviewAssignments

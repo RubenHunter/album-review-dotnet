@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ReviewManagement.BL;
 using ReviewManagement.UI.MVC.Models;
@@ -8,12 +10,12 @@ namespace ReviewManagement.UI.MVC.Controllers;
 public class ReviewController : Controller
 {
     private readonly IManager _manager;
-    //private readonly UserManager<IdentityUser> _userManager;
+    private readonly UserManager<IdentityUser> _userManager;
     
-    public ReviewController(IManager manager/*, UserManager<IdentityUser> userManager*/)
+    public ReviewController(IManager manager, UserManager<IdentityUser> userManager)
     {
         _manager = manager;
-        //_userManager = userManager;
+        _userManager = userManager;
     }
     
     public ViewResult Index()
@@ -37,11 +39,11 @@ public class ReviewController : Controller
         return View(model);
     }
     
-    //[Authorize]
+    [Authorize]
     [HttpPost]
     public IActionResult Add(NewReviewViewModel newReview)
     {
-        //var dataOwner = _userManager.GetUserName(User);
+        var dataOwner = _userManager.GetUserName(User);
         if (!ModelState.IsValid)
         {
             return View(newReview);
@@ -50,7 +52,7 @@ public class ReviewController : Controller
         try
         {
             var review = _manager.AddReview(newReview.AlbumId, newReview.PublisherId, newReview.CriticIds ?? new List<int>(), 
-                newReview.Title, newReview.Rating, DateOnly.FromDateTime(DateTime.Today), newReview.Platform);
+                newReview.Title, newReview.Rating, DateOnly.FromDateTime(DateTime.Today), newReview.Platform, dataOwner);
             return RedirectToAction("Details", new { id = review.Id });
         }
         catch (Exception e)

@@ -1,4 +1,5 @@
-﻿using ReviewManagement.BL.Domain;
+﻿using Microsoft.AspNetCore.Identity;
+using ReviewManagement.BL.Domain;
 
 namespace ReviewManagement.DAL;
 
@@ -464,5 +465,10 @@ public class InMemoryRepository : IRepository
         {
             _ReviewAssignments.Remove(reviewAssignment);
         }
+    }
+
+    public IdentityUser ReadUser(string userId)
+    {
+        throw new NotImplementedException();
     }
 }
