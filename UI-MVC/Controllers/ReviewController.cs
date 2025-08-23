@@ -41,6 +41,8 @@ public class ReviewController : Controller
     
     [Authorize]
     [HttpPost]
+    //[ValidateAntiForgeryToken]
+    //kunnen uitleggen hoe dat csrf wertk en waarom we dit moeten toevoegen
     public IActionResult Add(NewReviewViewModel newReview)
     {
         var dataOwner = _userManager.GetUserName(User);

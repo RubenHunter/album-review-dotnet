@@ -164,6 +164,9 @@ public class Manager : IManager
                 User = _repository.ReadUser(dataOwner)
             };
             
+            // Vergeet je validatie niet!
+            Validator.ValidateObject(review, new ValidationContext(review));
+            
             _repository.CreateReview(review);
             return review;
         }

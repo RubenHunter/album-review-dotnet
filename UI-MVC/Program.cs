@@ -136,3 +136,5 @@ async Task SeedIdentity(UserManager<IdentityUser> userManager, RoleManager<Ident
             await userManager.AddToRoleAsync(user, CustomIdentityConstants.UserRoleName);
     }
 }
+
+public partial class Program {}
