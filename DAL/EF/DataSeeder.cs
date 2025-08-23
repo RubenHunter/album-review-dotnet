@@ -4,7 +4,7 @@ namespace ReviewManagement.DAL.EF;
 
 public class DataSeeder
 {
-    public static void Seed(ReviewManagementDbContext context /* misschien dit niet eens nodig, UserManager<User> userManager, RoleManager<IdentityRole> roleManager*/)
+    public static void Seed(ReviewManagementDbContext context)
     {
         if (!context.Albums.Any())
         {
@@ -14,11 +14,11 @@ public class DataSeeder
                 !context.ReviewAssignments.Any())
             {
                 
-                var user1 = context.Users.Where(u => u.UserName == "user1@kdg.be").SingleOrDefault();
-                var user2 = context.Users.Where(u => u.UserName == "user2@kdg.be").SingleOrDefault();
-                var user3 = context.Users.Where(u => u.UserName == "user3@kdg.be").SingleOrDefault();
-                var user4 = context.Users.Where(u => u.UserName == "user4@kdg.be").SingleOrDefault();
-                var user5 = context.Users.Where(u => u.UserName == "user5@kdg.be").SingleOrDefault();
+                var user1 = context.Users.SingleOrDefault(u => u.UserName == "user1@kdg.be");
+                var user2 = context.Users.SingleOrDefault(u => u.UserName == "user2@kdg.be");
+                var user3 = context.Users.SingleOrDefault(u => u.UserName == "user3@kdg.be");
+                var user4 = context.Users.SingleOrDefault(u => u.UserName == "user4@kdg.be");
+                var user5 = context.Users.SingleOrDefault(u => u.UserName == "user5@kdg.be");
                 
                 
                 // Create sample data for Albums

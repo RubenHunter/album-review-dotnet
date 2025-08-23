@@ -8,7 +8,6 @@ namespace ReviewManagement.UI.MVC.Controllers.Api;
 
 [Route("api/[controller]")]
 [ApiController]
-[AllowAnonymous] 
 public class PublishersController : Controller
 {
     private readonly IManager _manager;
@@ -41,6 +40,7 @@ public class PublishersController : Controller
     }
 
     [HttpPost]
+    [Authorize]
     public IActionResult Post(NewPublisherDto publisher)
     {
         Publisher createpublisher = _manager.AddPublisher(publisher.Name, publisher.MarketValue, publisher.CEOName, publisher.YearFounded, publisher.RegisteredAddress, publisher.NumberOfEmployees, publisher.Country);

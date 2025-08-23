@@ -15,10 +15,36 @@ ViewData["Title"] = "Review Details";
         <th>Album</th>
         <td>@(Model.Album != null ? Model.Album.Title : "Unknown Album")</td>
     </tr>
-    <tr>
-        <th>Rating</th>
-        <td>@(Model.Rating.HasValue ? Model.Rating.ToString() : "unknown")</td>
-    </tr>
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        @if (User.IsInRole(CustomIdentityConstants.AdminRoleName) || (Model.User != null && User.Identity.Name == Model.User.UserName))
+        {
+            <tr>
+                <th>Rating</th>
+                <td>
+                    <input type="hidden" id="reviewId" value="@Model.Id"/>
+                    <input type="number" id="ratingInput" value="@(Model.Rating ?? 0)" class="form-control"
+                           style="width: 150px; display: inline-block;"/>
+                    <button id="updateRatingBtn" class="btn btn-warning btn-sm" data-review-id="@Model.Id">Save</button>
+                    <span id="updateMessage" class="text-success"></span>
+                </td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <th>Rating</th>
+                <td>@(Model.Rating.HasValue ? Model.Rating.ToString() : "unknown")</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <th>Rating</th>
+            <td>@(Model.Rating.HasValue ? Model.Rating.ToString() : "unknown")</td>
+        </tr>
+    }
     <tr>
         <th>Publishing Date</th>
         <td>@Model.PublishingDate.ToString("dd/MM/yyyy")</td>
@@ -32,6 +58,10 @@ ViewData["Title"] = "Review Details";
         <td>@(Model.Publisher != null ? Model.Publisher.Name : "Unknown Publisher")</td>
     </tr>
 </table>
+<div>
+    <strong>Mod: </strong>
+    <a>@(Model.User != null ? Model.User.UserName : "Unknown User")</a>
+</div>
 
 <h2>Critics</h2>
 <table class="table">
@@ -47,18 +77,20 @@ ViewData["Title"] = "Review Details";
     <tbody>
     @foreach (var assignment in Model.ReviewAssignments)
     {
-    <tr>
-        <td>@assignment.ReviewDate.ToString("dd/MM/yyyy")</td>
-        <td>@assignment.Comments</td>
-        <td>@assignment.Critic.Name</td>
-        <td>@assignment.Critic.DateOfBirth.ToString("dd/MM/yyyy")</td>
-        <td>
-            <a class="btn btn-primary btn-sm" asp-controller="Critic" asp-action="Details"
-               asp-route-id="@assignment.Critic.Id">
-                Details
-            </a>
-        </td>
-    </tr>
+        <tr>
+            <td>@assignment.ReviewDate.ToString("dd/MM/yyyy")</td>
+            <td>@assignment.Comments</td>
+            <td>@assignment.Critic.Name</td>
+            <td>@assignment.Critic.DateOfBirth.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a class="btn btn-primary btn-sm" asp-controller="Critic" asp-action="Details"
+                   asp-route-id="@assignment.Critic.Id">
+                    Details
+                </a>
+            </td>
+        </tr>
     }
     </tbody>
 </table>
+
+<script src="~/js/Review/index.js"></script>

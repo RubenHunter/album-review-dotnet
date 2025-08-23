@@ -119,8 +119,9 @@ public class Repository: IRepository
     //Read
     public Review ReadReview(int id)
     {
-        var review = _context.Reviews.SingleOrDefault(review => review.Id == id);
-        return review;
+        return _context.Reviews
+            .Include(r => r.User)
+            .SingleOrDefault(review => review.Id == id);
     }
     public IEnumerable<Review> ReadAllReviews()
     {
@@ -152,6 +153,7 @@ public class Repository: IRepository
     public Review ReadReviewWithCritics(int id)
     {
         return _context.Reviews
+            .Include(r => r.User)
             .Include(a => a.Album)
             .Include(p => p.Publisher)
             .Include(reviewassignment => reviewassignment.ReviewAssignments)

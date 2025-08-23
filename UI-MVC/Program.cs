@@ -61,14 +61,13 @@ using (var scope = app.Services.CreateScope())
 {
     var appDbContext = scope.ServiceProvider.GetRequiredService<ReviewManagementDbContext>();
     // Only create and seed if the database does not exist
-    if (appDbContext.Database.EnsureCreated())
+    if (appDbContext.CreateDatabase(true))
     {
         
         // Identity
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
         var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        SeedIdentity(userManager, roleManager);
-         
+        await SeedIdentity(userManager, roleManager);
         DataSeeder.Seed(appDbContext);
     }
 }
@@ -97,61 +96,43 @@ app.MapRazorPages();
 app.Run();
 
 
-void SeedIdentity(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+// C#
+async Task SeedIdentity(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 {
-    var adminRole = new IdentityRole
+    // Ensure roles exist
+    if (!await roleManager.RoleExistsAsync(CustomIdentityConstants.AdminRoleName))
+        await roleManager.CreateAsync(new IdentityRole(CustomIdentityConstants.AdminRoleName));
+    if (!await roleManager.RoleExistsAsync(CustomIdentityConstants.UserRoleName))
+        await roleManager.CreateAsync(new IdentityRole(CustomIdentityConstants.UserRoleName));
+
+    // Helper to create user if not exists
+    async Task<IdentityUser> EnsureUser(string email, string password)
     {
-        Name = CustomIdentityConstants.AdminRoleName
-    };
-    roleManager.CreateAsync(adminRole).Wait();
-    var userRole = new IdentityRole
+        var user = await userManager.FindByEmailAsync(email);
+        if (user == null)
+        {
+            user = new IdentityUser(email) { Email = email };
+            var result = await userManager.CreateAsync(user, password);
+            if (!result.Succeeded)
+                throw new Exception($"Failed to create user {email}: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+        }
+        return user;
+    }
+
+    var admin = await EnsureUser("x@kdg.be", "Xadmin1!");
+    var user1 = await EnsureUser("user1@kdg.be", "Password1!");
+    var user2 = await EnsureUser("user2@kdg.be", "Password1!");
+    var user3 = await EnsureUser("user3@kdg.be", "Password1!");
+    var user4 = await EnsureUser("user4@kdg.be", "Password1!");
+    var user5 = await EnsureUser("user5@kdg.be", "Password1!");
+
+    // Assign roles if not already assigned
+    if (!await userManager.IsInRoleAsync(admin, CustomIdentityConstants.AdminRoleName))
+        await userManager.AddToRoleAsync(admin, CustomIdentityConstants.AdminRoleName);
+
+    foreach (var user in new[] { user1, user2, user3, user4, user5 })
     {
-        Name = CustomIdentityConstants.UserRoleName
-    };
-    roleManager.CreateAsync(userRole).Wait();
-    
-    var admin = new IdentityUser("x@kdg.be")
-    {
-        Email = "x@kdg.be"
-    };
-    userManager.CreateAsync(admin, "x!");
-        
-    var user1 = new IdentityUser("user1@kdg.be")
-    {
-        Email = "user1@kdg.be"
-    };
-    userManager.CreateAsync(user1, "Password1!");
-        
-        
-    var user2 = new IdentityUser("user2@kdg.be")
-    {
-        Email = "user2@kdg.be"
-    };
-    userManager.CreateAsync(user2, "Password1!");
-        
-    var user3 = new IdentityUser("user3@kdg.be")
-    {
-        Email = "user3@kdg.be"
-    };
-    userManager.CreateAsync(user3, "Password1!");
-        
-    var user4 = new IdentityUser("user4@kdg.be")
-    {
-        Email = "user4@kdg.be"
-    };
-    userManager.CreateAsync(user4, "Password1!");
-        
-    var user5 = new IdentityUser("user5@kdg.be")
-    {
-        Email = "user5@kdg.be"
-    };
-    userManager.CreateAsync(user5, "Password1!");
-        
-    userManager.AddToRoleAsync(admin, CustomIdentityConstants.AdminRoleName);
-    userManager.AddToRoleAsync(user1, CustomIdentityConstants.UserRoleName);
-    userManager.AddToRoleAsync(user2, CustomIdentityConstants.UserRoleName);
-    userManager.AddToRoleAsync(user3, CustomIdentityConstants.UserRoleName);
-    userManager.AddToRoleAsync(user4, CustomIdentityConstants.UserRoleName);
-    userManager.AddToRoleAsync(user5, CustomIdentityConstants.UserRoleName);
-    
+        if (!await userManager.IsInRoleAsync(user, CustomIdentityConstants.UserRoleName))
+            await userManager.AddToRoleAsync(user, CustomIdentityConstants.UserRoleName);
+    }
 }
