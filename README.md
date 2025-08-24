@@ -228,3 +228,23 @@ Response file saved.
 Response code: 201 (Created); Time: 249ms (249 ms); Content length: 208 bytes (208 B)
 ```
 
+## Sprint 8
+
+```shell
+dotnet test
+```
+
+### Code Coverage
+![Code coverage](Tests/Pictures/Code_Coverage_Summary.png)
+
+### Fully qualified name of the class with complex authorization requirements
+- `ReviewManagementSystem.Controllers.ReviewsController`
+
+### Fully qualified name of the class where verification was used in tests:
+- `ReviewManagementSystem.Tests.UnitTests.ReviewControllerTests`
+
+### Tests tab for pipeline
+[Tests tab for pipeline(all tests passed)](https://gitlab.com/Ruben_Moons/dotnet_fundamentals_p5/-/pipelines/2000654858/test_report?job_name=tests)
+
+### Code Coverage rapport for pipeline
+[Code Coverage rapport for pipeline(100% coverage)](https://ruben_moons.gitlab.io/-/dotnet_fundamentals_p5/-/jobs/11118860182/artifacts/coveragereport/index.html)

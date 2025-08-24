@@ -27,4 +27,8 @@
       <ProjectReference Include="..\UI-MVC\UI-MVC.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Pictures\" />
+    </ItemGroup>
+
 </Project>
